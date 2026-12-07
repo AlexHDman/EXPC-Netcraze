@@ -1,0 +1,9 @@
+EXPC RCI Recovery 1.5 RC — установка или обновление 1.4 через Termius
+
+Распакуйте ZIP и поместите его каталог целиком в /opt/EXPC-RCI-Recovery. Через SMB это каталог EXPC-RCI-Recovery внутри \\192.168.1.1\opkg. Сверьте SHA-256 ZIP на ПК по соседнему файлу .zip.sha256.
+
+После разрешения владельца на установку или обновление войдите в Termius под root и вставьте одну строку из доверенной копии этой инструкции на ПК.
+
+cd /opt/EXPC-RCI-Recovery && ( umask 077; t=$(mktemp -d /tmp/expc-rci-entry.XXXXXX) || exit 23; trap 'rm -f "$t/install-observe.sh"; rmdir "$t"' EXIT; cp -P install-observe.sh "$t/install-observe.sh" && [ -f "$t/install-observe.sh" ] && [ ! -L "$t/install-observe.sh" ] && printf '%s  %s\n' '45f0eefad60b1a6c6e0486ce26989cd69dcd032d883309a8f23c20cab4f821b9' "$t/install-observe.sh" | sha256sum -c - && /bin/sh "$t/install-observe.sh" install "$PWD" )
+
+Команда проверяет закрытую копию установщика, манифест и десять рабочих файлов. При чистой установке она создаёт и проверяет новый backup и включает наблюдение. При обновлении с 1.4 она проверяет имеющийся backup, сохраняет его текущее состояние активации и предыдущий журнал. Перезапуск служб и перезагрузка этой командой не выполняются.

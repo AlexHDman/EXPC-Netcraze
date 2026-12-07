@@ -1,0 +1,9 @@
+#!/bin/sh
+# Start a bounded one-shot recovery worker after S05xkeen returns; do not delay S51dropbear.
+set +x
+umask 077
+[ "${1:-}" = start ] || exit 0
+APP=/opt/etc/expc-rci-recovery/rci-recovery.sh
+[ -x "$APP" ] || exit 0
+( /opt/etc/expc-rci-recovery/bounded-run.sh 178 2 "$APP" --boot-recover </dev/null >/dev/null 2>&1 ) &
+exit 0

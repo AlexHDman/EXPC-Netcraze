@@ -1,0 +1,13 @@
+* text=auto
+.gitattributes text eol=lf
+.gitignore text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+*.ps1 text eol=lf
+*.psm1 text eol=lf
+*.bat text eol=crlf
+
+# The released runtime and manifests are tracked byte for byte.
+Ultra-NC-1812/RCI-Recovery/src/** -text

@@ -1,0 +1,3 @@
+#!/bin/sh
+# Keep the owned startup slot. The bounded S05z worker runs after stock S05.
+exit 0
