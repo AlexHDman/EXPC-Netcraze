@@ -1,21 +1,45 @@
-# EXPC-Netcraze
+![EXPC Netcraze — restoring XKeen access after a reboot](Assets/netcraze.gif)
 
-[Русский](README.md) · **English**
+[Русский](https://github.com/AlexHDman/EXPC-Netcraze#readme) · **English**　 · 　[Field report](Docs/field-report-2026-12-07.md)　 · 　[GitHub releases](https://github.com/AlexHDman/EXPC-Netcraze/releases)
 
-![1.5 RC](https://img.shields.io/badge/RCI%20Recovery-1.5%20RC-32363C) ![NC-1812 field tested](https://img.shields.io/badge/NC--1812-field%20tested-C3A46D)
+# EXPC Netcraze
 
-Diagnostics, automation, and recovery tools for Netcraze routers. Each tool documents the router model and firmware it has been tested with.
+EXPC tools for Netcraze router diagnostics, automation and recovery.
 
 | Model | Tool | Compatibility |
 | --- | --- | --- |
 | [Ultra NC-1812](Ultra-NC-1812/README.md) | [EXPC RCI Recovery 1.5 RC](Ultra-NC-1812/RCI-Recovery/README_EN.md) | NDMS 5.2.0 · field tested |
 
-Other router models remain unverified.
+## Ultra NC-1812 · RCI Recovery 1.5 RC
 
-### EXPC RCI Recovery
+When a router loses its local RCI token during a reboot, XKeen may fail to start. **RCI Recovery issues a new token and starts XKeen automatically.** You no longer need to copy the token into the configuration by hand.
 
-When loss of the local XKeen token is confirmed, Recovery requests a new token from NDMS and verifies the stock XKeen startup. The Entware package includes Termius and Windows BAT installers, observation mode, backup, and rollback.
+[**Installation and rollback · Termius / Windows BAT**](Ultra-NC-1812/RCI-Recovery/README_EN.md)　 · 　[Source code](Ultra-NC-1812/RCI-Recovery/src/)　 · 　[Tests](Ultra-NC-1812/RCI-Recovery/tests/)
 
-[Guide](Ultra-NC-1812/RCI-Recovery/README_EN.md) · [Field report](Docs/field-report-2026-12-07.md) · [GitHub releases](https://github.com/AlexHDman/EXPC-Netcraze/releases)
+> A fresh installation starts in observation mode. Enable automatic recovery separately. The utility runs under Entware and leaves the firmware unchanged.
+
+### How recovery works
+
+The utility runs in the background and waits up to 180 seconds for the NDMS token registry. A blank response during startup alone never triggers token creation.
+
+Once a second check confirms that the token is missing, the utility makes at most one issuance attempt per boot, verifies authorization and updates the XKeen configuration atomically. It then starts XKeen if needed and checks the network hook, the Xray process and traffic interception rules.
+
+### Field test
+
+**December 7, 2026 · Netcraze Ultra NC-1812**
+
+NDMS 5.2.0 (5.02.C.0.0-2) · Entware 2026.11 · ARM64 · XKeen 2.2 Beta · Xray 26.11.9 Hybrid
+
+| Router uptime | Event |
+|---|---|
+| 32 s | Checks started while the registry was unavailable |
+| 48 s | The registry showed RMM only. The XKeen token was missing |
+| 50 s | New token issued, verified and saved |
+| 53 s | XKeen started |
+| 60 s | All local checks passed · `POSTCHECK_OK` |
+
+Recovery took **28 seconds** from the start of the utility. The RMM entry remained intact. These timings reflect one boot. Other models and firmware versions remain untested.
+
+---
 
 [Project changes](CHANGELOG.md) · [Report a security issue](SECURITY.md)
