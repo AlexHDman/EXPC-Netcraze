@@ -6,6 +6,10 @@
 
 [Owner-reported field run on NC-1812](../../../Docs/field-report-2026-12-07.md). One automatic replacement after boot, `POSTCHECK_OK` and `HEALTHY`, RMM preserved.
 
+[Field report No. 002](../../../Docs/field-report-2026-12-13.md) · NetcrazeOS 5.2.1 Draft and X-Skin 2.2. One automatic issuance and successful RCI authentication were logged; the owner verified VPN service. The automatic rules check returned `POSTCHECK_RULES_UNPROVEN` (`RC=31`); a later manual check confirmed the rules. This does not establish that the pre-update token value survived.
+
+[Полевой отчёт №002](../../../Docs/field-report-2026-12-13.md) · RCI и VPN работали после обновлений без ручного восстановления токена; наличие правил подтверждено позднее вручную.
+
 ## Offline evidence
 
 The original 1.5 RC ZIP passed an ARM64 Linux guest run with BusyBox and synthetic NDMS, RCI, and XKeen. Checks included delayed registries at 15, 30, 60, and 120 seconds, a 174-second no-issuance expiry, ANSI and malformed responses, one attempt per boot, permissions, backup, upgrade from 1.4, rollback, and stock XKeen startup. The development model also passed 46 cases, including a 100-boot scenario. These counts describe the original offline run. The published test subset is listed below.

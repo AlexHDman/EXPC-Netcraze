@@ -4,7 +4,7 @@
 
 An XKeen local token may disappear from the NDMS registry after reboot. When armed, Recovery confirms loss, requests one replacement from NDMS, updates `xkeen.json` atomically and verifies stock XKeen. Repairing the firmware defect itself is outside the tool's scope.
 
-[Model and compatibility](../README.md) · [Architecture](docs/architecture.md) · [Field report](../../Docs/field-report-2026-12-07.md) · [Tests](docs/verification.md) · [Releases](https://github.com/AlexHDman/EXPC-Netcraze/releases)
+[Model and compatibility](../README.md) · [Architecture](docs/architecture.md) · [Report №001](../../Docs/field-report-2026-12-07.md) · [Report №002](../../Docs/field-report-2026-12-13.md) · [Tests](docs/verification.md) · [Releases](https://github.com/AlexHDman/EXPC-Netcraze/releases)
 
 ## Requirements
 

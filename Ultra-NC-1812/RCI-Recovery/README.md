@@ -4,7 +4,7 @@
 
 Локальный токен XKeen может пропасть из реестра NDMS после перезагрузки. В режиме восстановления EXPC проверяет готовность реестра и авторизацию, выпускает один новый токен при подтверждённой потере, атомарно обновляет `xkeen.json` и проверяет штатный XKeen. Причина потери в прошивке остаётся за пределами утилиты.
 
-[← Модель и совместимость](../README.md) · [Архитектура](docs/architecture.md) · [Полевой отчёт](../../Docs/field-report-2026-12-07.md) · [Тесты](docs/verification.md) · [Релизы](https://github.com/AlexHDman/EXPC-Netcraze/releases)
+[← Модель и совместимость](../README.md) · [Архитектура](docs/architecture.md) · [Отчёт №001](../../Docs/field-report-2026-12-07.md) · [Отчёт №002](../../Docs/field-report-2026-12-13.md) · [Тесты](docs/verification.md) · [Релизы](https://github.com/AlexHDman/EXPC-Netcraze/releases)
 
 ## Требования
 

@@ -1,6 +1,6 @@
 ![EXPC Netcraze — restoring XKeen access after a reboot](Assets/netcraze.gif)
 
-[Русский](https://github.com/AlexHDman/EXPC-Netcraze#readme) · **English**　 · 　[Field report](Docs/field-report-2026-12-07.md)　 · 　[GitHub releases](https://github.com/AlexHDman/EXPC-Netcraze/releases)
+[Русский](https://github.com/AlexHDman/EXPC-Netcraze#readme) · **English**　 · 　[Report №001](Docs/field-report-2026-12-07.md) · [Report №002](Docs/field-report-2026-12-13.md)　 · 　[GitHub releases](https://github.com/AlexHDman/EXPC-Netcraze/releases)
 
 # EXPC Netcraze
 
@@ -8,7 +8,7 @@ EXPC tools for Netcraze router diagnostics, automation and recovery.
 
 | Model | Tool | Compatibility |
 | --- | --- | --- |
-| [Ultra NC-1812](Ultra-NC-1812/README.md) | [EXPC RCI Recovery 1.5 RC](Ultra-NC-1812/RCI-Recovery/README_EN.md) | NDMS 5.2.0 · field tested |
+| [Ultra NC-1812](Ultra-NC-1812/README.md) | [EXPC RCI Recovery 1.5 RC](Ultra-NC-1812/RCI-Recovery/README_EN.md) | NDMS 5.2.0 and 5.2.1 Draft · two field runs |
 
 ## Ultra NC-1812 · RCI Recovery 1.5 RC
 
@@ -38,7 +38,9 @@ NDMS 5.2.0 (5.02.C.0.0-2) · Entware 2026.11 · ARM64 · XKeen 2.2 Beta · Xray 
 | 53 s | XKeen started |
 | 60 s | All local checks passed · `POSTCHECK_OK` |
 
-Recovery took **28 seconds** from the start of the utility. The RMM entry remained intact. These timings reflect one boot. Other models and firmware versions remain untested.
+Recovery took **28 seconds** from the start of the utility. The RMM entry remained intact. These timings reflect one boot.
+
+**December 13, 2026 · NetcrazeOS 5.2.1 Draft and X-Skin 2.2.** The owner confirmed that both updates succeeded: RCI access and VPN service were available after boot, with no manual token recovery. The boot log records automatic issuance of a new token; it does not establish that the previous token value survived unchanged. The automatic rules check returned `RC=31`; a later manual check confirmed the rules were present. [Report No. 002](Docs/field-report-2026-12-13.md)
 
 ---
 
