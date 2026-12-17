@@ -10,6 +10,10 @@
 
 [Полевой отчёт №002](../../../Docs/field-report-2026-12-13.md) · RCI и VPN работали после обновлений без ручного восстановления токена; наличие правил подтверждено позднее вручную.
 
+[Field report No. 003](../../../Docs/field-report-2026-12-17.md) · USB flash to SATA SSD via WSL 2. The filesystem UUID changed. RCI authentication passed (`HEALTHY`), boot status was `POSTCHECK_OK` and both IPv4 tables had two jumps to `xkeen` each. Token continuity was not measured.
+
+[Полевой отчёт №003](../../../Docs/field-report-2026-12-17.md) · После переноса на SSD проверка подтвердила авторизацию RCI и правила XKeen. Владелец подтвердил работу VPN.
+
 ## Offline evidence
 
 The original 1.5 RC ZIP passed an ARM64 Linux guest run with BusyBox and synthetic NDMS, RCI, and XKeen. Checks included delayed registries at 15, 30, 60, and 120 seconds, a 174-second no-issuance expiry, ANSI and malformed responses, one attempt per boot, permissions, backup, upgrade from 1.4, rollback, and stock XKeen startup. The development model also passed 46 cases, including a 100-boot scenario. These counts describe the original offline run. The published test subset is listed below.

@@ -1,6 +1,6 @@
 ![EXPC Netcraze — восстановление доступа XKeen после перезагрузки](Assets/netcraze.gif)
 
-**Русский** · [English](README_EN.md)　 · 　[Отчёт №001](Docs/field-report-2026-12-07.md) · [Отчёт №002](Docs/field-report-2026-12-13.md)　 · 　[Релизы GitHub](https://github.com/AlexHDman/EXPC-Netcraze/releases)
+**Русский** · [English](README_EN.md)　 · 　[Отчёт №001](Docs/field-report-2026-12-07.md) · [Отчёт №002](Docs/field-report-2026-12-13.md) · [Отчёт №003](Docs/field-report-2026-12-17.md)　 · 　[Релизы GitHub](https://github.com/AlexHDman/EXPC-Netcraze/releases)
 
 # EXPC Netcraze
 
@@ -8,7 +8,7 @@
 
 | Модель | Инструмент | Совместимость |
 | --- | --- | --- |
-| [Ultra NC-1812](Ultra-NC-1812/README.md) | [EXPC RCI Recovery 1.5 RC](Ultra-NC-1812/RCI-Recovery/README.md) | NDMS 5.2.0 и 5.2.1 Draft · два полевых испытания |
+| [Ultra NC-1812](Ultra-NC-1812/README.md) | [EXPC RCI Recovery 1.5 RC](Ultra-NC-1812/RCI-Recovery/README.md) | NDMS 5.2.0 и 5.2.1 Draft · три полевых испытания |
 
 ## Ultra NC-1812 · RCI Recovery 1.5 RC
 
@@ -41,6 +41,8 @@ NDMS 5.2.0 (5.02.C.0.0-2) · Entware 2026.11 · ARM64 · XKeen 2.2 Beta · Xray 
 Восстановление заняло **28 секунд** с момента запуска утилиты. Запись RMM сохранилась. Это результат одной загрузки.
 
 **13 декабря 2026 · NetcrazeOS 5.2.1 Draft и X-Skin 2.2.** Владелец подтвердил, что оба обновления прошли успешно: после загрузки доступ RCI был, VPN работал, вручную токен не восстанавливали. Журнал этой загрузки показывает автоматический выпуск нового токена; неизменность прежнего значения не подтверждена. Автопроверка сетевых правил вернула `RC=31`, а последующая ручная проверка подтвердила наличие правил. [Отчёт №002](Docs/field-report-2026-12-13.md)
+
+**17 декабря 2026 · Перенос XKeen на SATA SSD.** Восстановили Entware из архива через WSL 2. Роутер подключил раздел с новым UUID по метке `OPKG`. После загрузки авторизация RCI и VPN работали, автоматическая проверка вернула `POSTCHECK_OK`. [Отчёт №003](Docs/field-report-2026-12-17.md)
 
 ---
 
